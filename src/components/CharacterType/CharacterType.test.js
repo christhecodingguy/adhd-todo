@@ -1,0 +1,65 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import CharacterType from '.';
+
+const characterTypes = ['Rogue', 'Barbarian', 'Wizard', 'Bard', 'Paladin', 'Ranger', 'Artificer'];
+
+function openDialog() {
+    const dialog = screen.getByRole('dialog', { hidden: true });
+    dialog.showModal = jest.fn(() => dialog.setAttribute('open', ''));
+    dialog.close = jest.fn(() => dialog.removeAttribute('open'));
+    userEvent.click(screen.getByRole('button', { name: 'select character type' }));
+    return dialog;
+}
+
+test('opens the mood check with all character choices', () => {
+    render(<CharacterType />);
+    expect(screen.getByRole('button', { name: 'select character type' })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Character Type (mood)' })).toBeInTheDocument();
+
+    const dialog = openDialog();
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('dialog', { name: 'Character Type' })).toBeVisible();
+    expect(within(dialog).getAllByRole('button').map(button => button.textContent))
+        .toEqual([...characterTypes, 'Cancel']);
+});
+
+test.each(characterTypes)('selecting %s displays the choice and closes the dialog', type => {
+    render(<CharacterType />);
+    const dialog = openDialog();
+
+    userEvent.click(within(dialog).getByRole('button', { name: type }));
+    expect(screen.getByRole('button', { name: type })).toBeInTheDocument();
+    expect(dialog.close).toHaveBeenCalledTimes(1);
+    expect(dialog).not.toHaveAttribute('open');
+});
+
+test('cancel keeps the previously selected character', () => {
+    render(<CharacterType />);
+    const dialog = openDialog();
+    userEvent.click(within(dialog).getByRole('button', { name: 'Wizard' }));
+    userEvent.click(screen.getByRole('button', { name: 'Wizard' }));
+    userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+
+    expect(screen.getByRole('button', { name: 'Wizard' })).toBeInTheDocument();
+    expect(dialog).not.toHaveAttribute('open');
+});
+
+test('Escape closes the dialog without changing the selection', () => {
+    render(<CharacterType />);
+    const dialog = openDialog();
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+
+    expect(dialog.close).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'select character type' })).toBeInTheDocument();
+});
+
+test('a different character can be selected after reopening the dialog', () => {
+    render(<CharacterType />);
+    const dialog = openDialog();
+    userEvent.click(within(dialog).getByRole('button', { name: 'Wizard' }));
+    userEvent.click(screen.getByRole('button', { name: 'Wizard' }));
+    userEvent.click(within(dialog).getByRole('button', { name: 'Rogue' }));
+
+    expect(screen.getByRole('button', { name: 'Rogue' })).toBeInTheDocument();
+});

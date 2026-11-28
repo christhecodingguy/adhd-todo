@@ -16,4 +16,7 @@ The progress bar has one unit for each non-empty task, plus one starter unit.
 The starter unit is earned when the main boss field is filled in; each completed
 task earns one additional unit. Clearing a task name removes its unit.
 
+Use the character type mood check to display a character matching your mood.
+This choice is temporary and does not affect the to-do list.
+
 Run `npm run lint` to check the JavaScript source and tests with ESLint.
