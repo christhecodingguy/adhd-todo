@@ -9,3 +9,7 @@ To do:
     - [x] test completion state (if we can?)
 - [x] add clear/reset button/behavior
 - [ ] Rewards list for mini bosses and big boss completion
+
+The progress bar has one unit for each non-empty task, plus one starter unit.
+The starter unit is earned when the main boss field is filled in; each completed
+task earns one additional unit. Clearing a task name removes its unit.

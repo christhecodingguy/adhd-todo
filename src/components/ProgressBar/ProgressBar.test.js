@@ -1,79 +1,81 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import ProgressBar from '.';
 import { ITEM_TYPES } from '../../const';
 
-describe('ProgressBar Component', () => {
-    test('renders with default props', () => {
-        render(<ProgressBar toDoItems={{}} />);
+const item = (itemName, itemType, completed = false) => ({ itemName, itemType, completed });
 
-        expect(screen.getByTestId('progress-bar')).toBeInTheDocument();
-        expect(screen.getByTestId('progress-bar').childNodes.length).toBe(2);
+describe('ProgressBar', () => {
+    test('starts with one incomplete starter unit', () => {
+        render(<ProgressBar toDoItems={[]} />);
+
+        const progress = screen.getByRole('progressbar', { name: 'Progress' });
+        expect(progress).toHaveAttribute('aria-valuenow', '0');
+        expect(progress).toHaveAttribute('aria-valuemax', '1');
+        expect(progress.querySelectorAll('.progress-point')).toHaveLength(1);
     });
 
-    test('renders single progress points for regular items', () => {
-        const toDoItems = [
-            {
-                item1: { itemName: 'test 1', completed: false, itemType: ITEM_TYPES.ITEM },
-                item2: { itemName: 'test 2', completed: false, itemType: ITEM_TYPES.ITEM },
-                miniBoss: { itemName: '', completed: false, itemType: ITEM_TYPES.MINI_BOSS }
-            },
-            {
-                item1: { itemName: '', completed: false, itemType: ITEM_TYPES.ITEM },
-                item2: { itemName: '', completed: false, itemType: ITEM_TYPES.ITEM },
-                miniBoss: { itemName: '', completed: false, itemType: ITEM_TYPES.MINI_BOSS }
-            },
-            {
-                boss: { itemName: '', completed: false, itemType: ITEM_TYPES.BOSS },
-            }
-        ];
+    test('awards the starter unit when the boss is named, even without other tasks', () => {
+        const { rerender } = render(<ProgressBar toDoItems={[{
+            boss: item('  ', ITEM_TYPES.BOSS),
+        }]} />);
 
-        render(<ProgressBar toDoItems={toDoItems} />);
+        expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+        rerender(<ProgressBar toDoItems={[{ boss: item('Boss', ITEM_TYPES.BOSS) }]} />);
 
-        const progressBar = screen.getByTestId('progress-bar');
-        expect(progressBar.childNodes.length).toBe(4);
-
+        const progress = screen.getByRole('progressbar');
+        expect(progress).toHaveAttribute('aria-valuenow', '1');
+        expect(progress).toHaveAttribute('aria-valuemax', '2');
+        expect(within(screen.getByTestId('progress-bar')).getByText('1 of 2 units complete')).toBeInTheDocument();
     });
 
-    test('renders 2 progress points for mini-boss items', () => {
-        const toDoItems = [
-            {
-                level1item1: { itemName: 'test 1', completed: false, itemType: ITEM_TYPES.ITEM },
-                level1item2: { itemName: 'test 2', completed: false, itemType: ITEM_TYPES.ITEM },
-                level1MiniBoss: { itemName: 'mini-boss 1', completed: false, itemType: ITEM_TYPES.MINI_BOSS }
-            },
-            {
-                level2item1: { itemName: '', completed: false, itemType: ITEM_TYPES.ITEM },
-                level2item2: { itemName: '', completed: false, itemType: ITEM_TYPES.ITEM },
-                level2MiniBoss: { itemName: '', completed: false, itemType: ITEM_TYPES.MINI_BOSS }
-            },
-            { toDoBoss: { itemName: '', completed: false, itemType: ITEM_TYPES.BOSS } },
-        ]
-            ;
-
+    test('counts each named task once regardless of type or duplicate names', () => {
+        const toDoItems = [{
+            first: item('Same name', ITEM_TYPES.ITEM, true),
+            second: item('Same name', ITEM_TYPES.ITEM),
+            miniBoss: item('Mini boss', ITEM_TYPES.MINI_BOSS, true),
+            empty: item(' ', ITEM_TYPES.ITEM, true),
+        }, { boss: item('Boss', ITEM_TYPES.BOSS, true) }];
         render(<ProgressBar toDoItems={toDoItems} />);
 
-        const progressBar = screen.getByTestId('progress-bar');
-        expect(progressBar.childNodes.length).toBe(6);
-
+        const progress = screen.getByRole('progressbar');
+        expect(progress).toHaveAttribute('aria-valuenow', '4');
+        expect(progress).toHaveAttribute('aria-valuemax', '5');
+        expect(progress.querySelectorAll('.progress-point')).toHaveLength(5);
+        expect(progress.querySelectorAll('.progress-point.completed')).toHaveLength(4);
     });
 
-    test('renders 3 progress points for boss items', () => {
-        const toDoItems = [
-            {
-                level1item1: { itemName: 'test 1', completed: false, itemType: ITEM_TYPES.ITEM },
-                level1item2: { itemName: 'test 2', completed: false, itemType: ITEM_TYPES.ITEM },
-                level1MiniBoss: { itemName: 'mini-boss 1', completed: false, itemType: ITEM_TYPES.MINI_BOSS }
-            },
-            {
-                level2item1: { itemName: '', completed: false, itemType: ITEM_TYPES.ITEM },
-                level2item2: { itemName: '', completed: false, itemType: ITEM_TYPES.ITEM },
-                level2MiniBoss: { itemName: '', completed: false, itemType: ITEM_TYPES.MINI_BOSS }
-            },
-            { toDoBoss: { itemName: 'boss!', completed: false, itemType: ITEM_TYPES.BOSS } },];
-        render(<ProgressBar toDoItems={toDoItems} />);
+    test.each([ITEM_TYPES.ITEM, ITEM_TYPES.MINI_BOSS, ITEM_TYPES.BOSS])(
+        'adds and removes exactly one unit when a task of type %s changes completion',
+        (itemType) => {
+            const makeItems = (completed) => [{
+                task: item('Task', itemType, completed),
+                ...(itemType === ITEM_TYPES.BOSS ? {} : { boss: item('Boss', ITEM_TYPES.BOSS) }),
+            }];
+            const { rerender } = render(<ProgressBar toDoItems={makeItems(false)} />);
+            const progress = screen.getByRole('progressbar');
+            expect(progress).toHaveAttribute('aria-valuenow', '1');
 
-        const progressBar = screen.getByTestId('progress-bar');
-        expect(progressBar.childNodes.length).toBe(9);
+            rerender(<ProgressBar toDoItems={makeItems(true)} />);
+            expect(progress).toHaveAttribute('aria-valuenow', '2');
 
+            rerender(<ProgressBar toDoItems={makeItems(false)} />);
+            expect(progress).toHaveAttribute('aria-valuenow', '1');
+            expect(progress.querySelectorAll('.progress-point.completed')).toHaveLength(1);
+        }
+    );
+
+    test('removes the starter unit when the boss name is cleared', () => {
+        const { rerender } = render(<ProgressBar toDoItems={[{
+            task: item('Task', ITEM_TYPES.ITEM, true),
+            boss: item('Boss', ITEM_TYPES.BOSS),
+        }]} />);
+        expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2');
+
+        rerender(<ProgressBar toDoItems={[{
+            task: item('Task', ITEM_TYPES.ITEM, true),
+            boss: item('', ITEM_TYPES.BOSS),
+        }]} />);
+        expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
+        expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuemax', '2');
     });
 });
