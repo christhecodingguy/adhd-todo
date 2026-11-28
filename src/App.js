@@ -32,9 +32,10 @@ function App() {
 
   useEffect(() => {
     if (!isToDoItemsList(toDoItems)) {
-      resetToDoItems();
+      setToDoItems([...initialToDoItemsList]);
+      setFormDirtyState({ isDirty: false });
     }
-  }, [toDoItems]);
+  }, [toDoItems, setToDoItems, setFormDirtyState]);
 
   return (
     <div className="App container">

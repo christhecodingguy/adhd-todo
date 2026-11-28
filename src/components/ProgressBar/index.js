@@ -29,6 +29,7 @@ export default function ProgressBar({ toDoItems }) {
                 {Array.from({ length: total }, (_, index) => (
                     <span
                         key={index}
+                        data-testid="progress-point"
                         className={`progress-point${index < completed ? ' completed' : ''}`}
                     />
                 ))}

@@ -25,10 +25,6 @@ describe('ToDoItem checkbox', () => {
         expect(checkbox.checked).toBe(completed);
         expect(checkbox.disabled).toBe(!enabled);
         userEvent.click(checkbox);
-        if (enabled) {
-            expect(setCompleted).toHaveBeenCalledWith(!completed);
-        } else {
-            expect(setCompleted).not.toHaveBeenCalled();
-        }
+        expect(setCompleted.mock.calls).toEqual(enabled ? [[!completed]] : []);
     });
 });

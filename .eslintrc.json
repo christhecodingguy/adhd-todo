@@ -1,0 +1,13 @@
+{
+  "root": true,
+  "extends": [
+    "eslint:recommended",
+    "react-app"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.test.js", "**/*.test.jsx", "src/setupTests.js"],
+      "extends": ["react-app/jest"]
+    }
+  ]
+}

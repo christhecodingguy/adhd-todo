@@ -13,3 +13,5 @@ To do:
 The progress bar has one unit for each non-empty task, plus one starter unit.
 The starter unit is earned when the main boss field is filled in; each completed
 task earns one additional unit. Clearing a task name removes its unit.
+
+Run `npm run lint` to check the JavaScript source and tests with ESLint.

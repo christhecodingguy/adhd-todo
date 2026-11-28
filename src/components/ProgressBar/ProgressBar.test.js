@@ -11,7 +11,8 @@ describe('ProgressBar', () => {
         const progress = screen.getByRole('progressbar', { name: 'Progress' });
         expect(progress).toHaveAttribute('aria-valuenow', '0');
         expect(progress).toHaveAttribute('aria-valuemax', '1');
-        expect(progress.querySelectorAll('.progress-point')).toHaveLength(1);
+        expect(within(progress).getAllByTestId('progress-point')).toHaveLength(1);
+        expect(within(progress).getByTestId('progress-point')).not.toHaveClass('completed');
     });
 
     test('awards the starter unit when the boss is named, even without other tasks', () => {
@@ -40,8 +41,10 @@ describe('ProgressBar', () => {
         const progress = screen.getByRole('progressbar');
         expect(progress).toHaveAttribute('aria-valuenow', '4');
         expect(progress).toHaveAttribute('aria-valuemax', '5');
-        expect(progress.querySelectorAll('.progress-point')).toHaveLength(5);
-        expect(progress.querySelectorAll('.progress-point.completed')).toHaveLength(4);
+        const points = within(progress).getAllByTestId('progress-point');
+        expect(points).toHaveLength(5);
+        points.slice(0, 4).forEach(point => expect(point).toHaveClass('completed'));
+        expect(points[4]).not.toHaveClass('completed');
     });
 
     test.each([ITEM_TYPES.ITEM, ITEM_TYPES.MINI_BOSS, ITEM_TYPES.BOSS])(
@@ -60,7 +63,9 @@ describe('ProgressBar', () => {
 
             rerender(<ProgressBar toDoItems={makeItems(false)} />);
             expect(progress).toHaveAttribute('aria-valuenow', '1');
-            expect(progress.querySelectorAll('.progress-point.completed')).toHaveLength(1);
+            const points = within(progress).getAllByTestId('progress-point');
+            expect(points[0]).toHaveClass('completed');
+            points.slice(1).forEach(point => expect(point).not.toHaveClass('completed'));
         }
     );
 
