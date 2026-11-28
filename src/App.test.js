@@ -6,6 +6,7 @@ test('updating the form changes progress and preserves the starter unit', () => 
     localStorage.clear();
     render(<App />);
 
+    expect(screen.getByRole('heading', { name: 'One-Shot ToDo', level: 1 })).toBeInTheDocument();
     const progress = screen.getByRole('progressbar', { name: 'Progress' });
     fireEvent.change(screen.getByTestId('level1item1-input'), { target: { value: 'Task' } });
     fireEvent.change(screen.getByTestId('toDoBoss-input'), { target: { value: 'Boss' } });

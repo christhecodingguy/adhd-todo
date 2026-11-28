@@ -39,7 +39,7 @@ function App() {
 
   return (
     <div className="App container">
-      <h1>ADHD To-Do List</h1>
+      <h1>One-Shot ToDo</h1>
       <ToDoForm toDoItems={toDoItems} setToDoItems={updateToDoItems} formDirtyState={formDirtyState} />
       <ResetButton resetToDoItems={resetToDoItems} />
       <ProgressBar toDoItems={toDoItems} />
