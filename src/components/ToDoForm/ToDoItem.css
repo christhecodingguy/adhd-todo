@@ -4,17 +4,60 @@ input[type="text"] {
     border: none;
     border-bottom: 1px solid #000;
     outline: none;
-    width: 70%;
+    min-width: 0;
+    flex: 1 1 0;
 }
 
 label {
     display: inline-block;
-    width: 100px;
+    flex: 0 0 100px;
     color: #aaa;
 }
 
 .to-do-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     margin-bottom: 10px;
+}
+
+.to-do-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    color: #000;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.to-do-item input[type="checkbox"]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: rotate(-45deg);
+    background-color: currentColor;
+    -webkit-mask: url('./sword-outline.svg') center / contain no-repeat;
+    mask: url('./sword-outline.svg') center / contain no-repeat;
+}
+
+.to-do-item input[type="checkbox"]:checked::before {
+    -webkit-mask-image: url('./sword-filled.svg');
+    mask-image: url('./sword-filled.svg');
+}
+
+.to-do-item input[type="checkbox"]:disabled {
+    color: #777;
+    cursor: not-allowed;
+}
+
+.to-do-item input[type="checkbox"]:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 2px;
 }
 
 @media (max-width: 800px) {
@@ -22,11 +65,18 @@ label {
         display: none;
     }
 
-    input[type="text"] {
-        width: 85%;
-    }
-
     .boss input[type="text"] {
         border-bottom: 3px double #000;
+    }
+}
+
+@media (forced-colors: active) {
+    .to-do-item input[type="checkbox"] {
+        appearance: auto;
+        -webkit-appearance: auto;
+    }
+
+    .to-do-item input[type="checkbox"]::before {
+        display: none;
     }
 }

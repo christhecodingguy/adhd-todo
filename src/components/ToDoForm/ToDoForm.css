@@ -5,6 +5,7 @@ h1 {
 }
 
 #to-do-form fieldset {
+    min-width: 0;
     margin-bottom: 20px;
     padding: 10px 25px;
     border: 2px solid #ccc;
