@@ -38,4 +38,8 @@
     .container {
         width: 90%;
     }
+
+    .app-title h1 {
+        display: none;
+    }
 }
