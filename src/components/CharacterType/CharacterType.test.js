@@ -4,6 +4,9 @@ import CharacterType from '.';
 
 const characterTypes = ['Rogue', 'Barbarian', 'Wizard', 'Bard', 'Paladin', 'Ranger', 'Artificer'];
 
+beforeEach(() => localStorage.clear());
+afterEach(() => localStorage.clear());
+
 function openDialog() {
     const dialog = screen.getByRole('dialog', { hidden: true });
     dialog.showModal = jest.fn(() => dialog.setAttribute('open', ''));
@@ -30,6 +33,7 @@ test.each(characterTypes)('selecting %s displays the choice and closes the dialo
 
     userEvent.click(within(dialog).getByRole('button', { name: type }));
     expect(screen.getByRole('button', { name: type })).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('characterType'))).toEqual({ characterType: type });
     expect(dialog.close).toHaveBeenCalledTimes(1);
     expect(dialog).not.toHaveAttribute('open');
 });
@@ -42,6 +46,7 @@ test('cancel keeps the previously selected character', () => {
     userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
 
     expect(screen.getByRole('button', { name: 'Wizard' })).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('characterType'))).toEqual({ characterType: 'Wizard' });
     expect(dialog).not.toHaveAttribute('open');
 });
 
@@ -52,6 +57,7 @@ test('Escape closes the dialog without changing the selection', () => {
 
     expect(dialog.close).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'select character type' })).toBeInTheDocument();
+    expect(localStorage.getItem('characterType')).toBeNull();
 });
 
 test('a different character can be selected after reopening the dialog', () => {
@@ -62,4 +68,14 @@ test('a different character can be selected after reopening the dialog', () => {
     userEvent.click(within(dialog).getByRole('button', { name: 'Rogue' }));
 
     expect(screen.getByRole('button', { name: 'Rogue' })).toBeInTheDocument();
+});
+
+test('restores a selected character after remounting', () => {
+    const { unmount } = render(<CharacterType />);
+    const dialog = openDialog();
+    userEvent.click(within(dialog).getByRole('button', { name: 'Paladin' }));
+    unmount();
+
+    render(<CharacterType />);
+    expect(screen.getByRole('button', { name: 'Paladin' })).toBeInTheDocument();
 });

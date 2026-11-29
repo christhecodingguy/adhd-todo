@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
+import { useLocalstorage } from '../../hooks/useLocalstorage';
 import './CharacterType.css';
 
 const characterTypes = [
@@ -12,12 +13,12 @@ const characterTypes = [
 ];
 
 export default function CharacterType() {
-    const [characterType, setCharacterType] = useState('');
+    const [characterSelection, setCharacterSelection] = useLocalstorage('characterType', { characterType: '' });
     const dialogRef = useRef(null);
     const buttonRef = useRef(null);
 
     function selectCharacter(type) {
-        setCharacterType(type);
+        setCharacterSelection({ characterType: type });
         dialogRef.current.close();
     }
 
@@ -25,7 +26,7 @@ export default function CharacterType() {
         <fieldset className="character-type">
             <legend>Character Type (mood)</legend>
             <button ref={buttonRef} type="button" aria-haspopup="dialog" onClick={() => dialogRef.current.showModal()}>
-                {characterType || 'select character type'}
+                {characterSelection.characterType || 'select character type'}
             </button>
             <dialog
                 ref={dialogRef}

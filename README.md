@@ -17,6 +17,9 @@ The starter unit is earned when the main boss field is filled in; each completed
 task earns one additional unit. Clearing a task name removes its unit.
 
 Use the character type mood check to display a character matching your mood.
-This choice is temporary and does not affect the to-do list.
+The selection is saved in local storage and does not affect the to-do list.
+
+Select About for an overview of the app. Close the popup using its Close button,
+Escape, or by clicking outside it.
 
 Run `npm run lint` to check the JavaScript source and tests with ESLint.

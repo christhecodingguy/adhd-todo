@@ -5,6 +5,7 @@ import './App.css';
 import ToDoForm from './components/ToDoForm';
 import ProgressBar from './components/ProgressBar';
 import CharacterType from './components/CharacterType';
+import About from './components/About';
 import { ResetButton } from './components/ResetButton';
 import { isToDoItemsList, getInitialToDoItemsList } from './shared/toDoItemsList';
 
@@ -41,6 +42,7 @@ function App() {
   return (
     <div className="App container">
       <h1>One-Shot ToDo</h1>
+      <About />
       <CharacterType />
       <ToDoForm toDoItems={toDoItems} setToDoItems={updateToDoItems} formDirtyState={formDirtyState} />
       <ResetButton resetToDoItems={resetToDoItems} />
