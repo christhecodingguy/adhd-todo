@@ -41,8 +41,13 @@ function App() {
 
   return (
     <div className="App container">
-      <h1>One-Shot ToDo</h1>
-      <About />
+      <header className="app-header">
+        <div className="app-title">
+          <img src="/shield-and-swords.png" alt="" />
+          <h1>One-Shot ToDo</h1>
+        </div>
+        <About />
+      </header>
       <CharacterType />
       <ToDoForm toDoItems={toDoItems} setToDoItems={updateToDoItems} formDirtyState={formDirtyState} />
       <ResetButton resetToDoItems={resetToDoItems} />

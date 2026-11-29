@@ -11,7 +11,7 @@ input[type="text"] {
 label {
     display: inline-block;
     flex: 0 0 100px;
-    color: #aaa;
+    color: #777;
 }
 
 .to-do-item {

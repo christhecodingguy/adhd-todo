@@ -1,11 +1,11 @@
 .about {
-    margin-bottom: 20px;
+    margin-bottom: 0;
     text-align: right;
 }
 
 .about button {
     padding: 10px 14px;
-    border: 1px solid #102a43;
+    border: 1px solid #eee;
     border-radius: 5px;
     background: #fff;
     color: #102a43;

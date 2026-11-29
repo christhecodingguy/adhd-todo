@@ -2,6 +2,30 @@
   text-align: center;
 }
 
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-title img {
+  display: block;
+  max-height: 75px;
+  width: auto;
+}
+
+.app-header h1 {
+  margin: 0;
+  text-align: left;
+}
+
 .container {
   box-sizing: border-box;
   width: 60%;
