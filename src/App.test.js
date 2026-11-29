@@ -2,8 +2,28 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 import { getInitialToDoItemsList } from './shared/toDoItemsList';
 
-test('updating the form changes progress and preserves the starter unit', () => {
+beforeEach(() => localStorage.clear());
+afterEach(() => {
     localStorage.clear();
+    jest.restoreAllMocks();
+});
+
+function saveTasks(tasks) {
+    localStorage.setItem('toDoItems', JSON.stringify(tasks));
+}
+
+function openOneAtATimeMode() {
+    const dialog = screen.getByTestId('one-at-a-time-dialog');
+    dialog.showModal = jest.fn(() => dialog.setAttribute('open', ''));
+    dialog.close = jest.fn(() => {
+        dialog.removeAttribute('open');
+        fireEvent(dialog, new Event('close'));
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'One at a Time' }));
+    return dialog;
+}
+
+test('updating the form changes progress and preserves the starter unit', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'One-Shot ToDo', level: 1 })).toBeInTheDocument();
@@ -21,7 +41,6 @@ test('updating the form changes progress and preserves the starter unit', () => 
     const points = within(progress).getAllByTestId('progress-point');
     expect(points[0]).toHaveClass('completed');
     points.slice(1).forEach(point => expect(point).not.toHaveClass('completed'));
-    localStorage.clear();
 });
 
 test('resets invalid saved tasks and dirty state', () => {
@@ -36,7 +55,6 @@ test('resets invalid saved tasks and dirty state', () => {
     expect(screen.getByTestId('level1item1-input')).toHaveValue('');
     expect(JSON.parse(localStorage.getItem('formDirtyState'))).toEqual({ isDirty: false });
     expect(JSON.parse(localStorage.getItem('toDoItems'))).toHaveLength(3);
-    localStorage.clear();
 });
 
 test('resetting the list clears the selected character type', async () => {
@@ -50,6 +68,62 @@ test('resetting the list clears the selected character type', async () => {
 
     expect(await screen.findByRole('button', { name: 'select character type' })).toBeInTheDocument();
     expect(localStorage.getItem('characterType')).toBe(JSON.stringify({ characterType: '' }));
-    window.confirm.mockRestore();
-    localStorage.clear();
+});
+
+test('one at a time mode opens with the first incomplete task and advances on completion', () => {
+    const tasks = getInitialToDoItemsList();
+    tasks[0].item1.itemName = 'First task';
+    tasks[0].item2.itemName = 'Second task';
+    saveTasks(tasks);
+
+    render(<App />);
+    const dialog = openOneAtATimeMode();
+
+    expect(dialog.showModal).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('First task')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Complete task: First task' }));
+
+    expect(screen.getByText('Second task')).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('toDoItems'))[0].item1.completed).toBe(true);
+});
+
+test('exiting one at a time mode preserves completed tasks in the list', () => {
+    const tasks = getInitialToDoItemsList();
+    tasks[0].item1.itemName = 'First task';
+    tasks[0].item2.itemName = 'Second task';
+    saveTasks(tasks);
+
+    render(<App />);
+    const dialog = openOneAtATimeMode();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Complete task: First task' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Exit' }));
+
+    expect(dialog).not.toHaveAttribute('open');
+    expect(screen.getByTestId('level1item1-checkbox')).toBeChecked();
+    expect(screen.getByTestId('level1item2-checkbox')).not.toBeChecked();
+});
+
+test('completing the final task exits one at a time mode', async () => {
+    const tasks = getInitialToDoItemsList();
+    tasks[0].item1.itemName = 'Only task';
+    saveTasks(tasks);
+
+    render(<App />);
+    const dialog = openOneAtATimeMode();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Complete task: Only task' }));
+
+    expect(await screen.findByRole('button', { name: 'One at a Time' })).toBeDisabled();
+    expect(dialog).not.toHaveAttribute('open');
+    expect(screen.getByTestId('level1item1-checkbox')).toBeChecked();
+});
+
+test('one at a time mode button is disabled when all named tasks are complete', () => {
+    const tasks = getInitialToDoItemsList();
+    tasks[0].item1.itemName = 'Completed task';
+    tasks[0].item1.completed = true;
+    saveTasks(tasks);
+
+    render(<App />);
+
+    expect(screen.getByRole('button', { name: 'One at a Time' })).toBeDisabled();
 });

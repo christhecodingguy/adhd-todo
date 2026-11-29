@@ -26,6 +26,12 @@
   text-align: left;
 }
 
+.app-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .container {
   box-sizing: border-box;
   width: 60%;
