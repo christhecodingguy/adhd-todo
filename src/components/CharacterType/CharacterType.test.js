@@ -3,6 +3,15 @@ import userEvent from '@testing-library/user-event';
 import CharacterType from '.';
 
 const characterTypes = ['Rogue', 'Barbarian', 'Wizard', 'Bard', 'Paladin', 'Ranger', 'Artificer'];
+const characterInfo = {
+    Rogue: 'Low energy, easily distracted, just need a quick win.',
+    Barbarian: 'High energy, ready to hyperfocus and smash through things.',
+    Wizard: 'Overwhelmed by a huge task and don\'t know where to start.',
+    Bard: 'Brain is buzzing with random ideas and shiny distractions.',
+    Paladin: 'Feeling grounded and ready to honor my top priorities.',
+    Ranger: 'Out and about, or shifting between spaces and energy levels.',
+    Artificer: 'Tempted to organize my list instead of actually doing it.',
+};
 
 beforeEach(() => localStorage.clear());
 afterEach(() => localStorage.clear());
@@ -33,6 +42,7 @@ test.each(characterTypes)('selecting %s displays the choice and closes the dialo
 
     userEvent.click(within(dialog).getByRole('button', { name: type }));
     expect(screen.getByRole('button', { name: type })).toBeInTheDocument();
+    expect(screen.getByText(characterInfo[type])).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem('characterType'))).toEqual({ characterType: type });
     expect(dialog.close).toHaveBeenCalledTimes(1);
     expect(dialog).not.toHaveAttribute('open');

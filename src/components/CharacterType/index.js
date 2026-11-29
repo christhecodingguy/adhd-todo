@@ -2,15 +2,17 @@ import { useRef } from 'react';
 import { useLocalstorage } from '../../hooks/useLocalstorage';
 import './CharacterType.css';
 
-const characterTypes = [
-    'Rogue',
-    'Barbarian',
-    'Wizard',
-    'Bard',
-    'Paladin',
-    'Ranger',
-    'Artificer',
-];
+const characterInfo = {
+    Rogue: 'Low energy, easily distracted, just need a quick win.',
+    Barbarian: 'High energy, ready to hyperfocus and smash through things.',
+    Wizard: 'Overwhelmed by a huge task and don\'t know where to start.',
+    Bard: 'Brain is buzzing with random ideas and shiny distractions.',
+    Paladin: 'Feeling grounded and ready to honor my top priorities.',
+    Ranger: 'Out and about, or shifting between spaces and energy levels.',
+    Artificer: 'Tempted to organize my list instead of actually doing it.',
+};
+
+const characterTypes = Object.keys(characterInfo);
 
 export default function CharacterType() {
     const [characterSelection, setCharacterSelection] = useLocalstorage('characterType', { characterType: '' });
@@ -28,6 +30,11 @@ export default function CharacterType() {
             <button ref={buttonRef} type="button" aria-haspopup="dialog" onClick={() => dialogRef.current.showModal()}>
                 {characterSelection.characterType || 'select character type'}
             </button>
+            {characterSelection.characterType && (
+                <p className="character-info" aria-live="polite">
+                    {characterInfo[characterSelection.characterType]}
+                </p>
+            )}
             <dialog
                 ref={dialogRef}
                 className="character-dialog"

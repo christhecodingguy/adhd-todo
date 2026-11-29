@@ -38,6 +38,12 @@
     outline-offset: 2px;
 }
 
+.character-info {
+    margin: 10px 0 0;
+    max-width: 520px;
+    line-height: 1.4;
+}
+
 .character-dialog {
     box-sizing: border-box;
     width: min(90vw, 480px);
