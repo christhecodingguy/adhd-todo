@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useLocalstorage } from '../../hooks/useLocalstorage';
+import PropTypes from 'prop-types';
 import './CharacterType.css';
 
 const characterInfo = {
@@ -14,8 +14,7 @@ const characterInfo = {
 
 const characterTypes = Object.keys(characterInfo);
 
-export default function CharacterType() {
-    const [characterSelection, setCharacterSelection] = useLocalstorage('characterType', { characterType: '' });
+export default function CharacterType({ characterSelection, setCharacterSelection }) {
     const dialogRef = useRef(null);
     const buttonRef = useRef(null);
 
@@ -63,3 +62,10 @@ export default function CharacterType() {
         </fieldset>
     );
 }
+
+CharacterType.propTypes = {
+    characterSelection: PropTypes.shape({
+        characterType: PropTypes.string.isRequired,
+    }).isRequired,
+    setCharacterSelection: PropTypes.func.isRequired,
+};

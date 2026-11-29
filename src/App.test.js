@@ -38,3 +38,18 @@ test('resets invalid saved tasks and dirty state', () => {
     expect(JSON.parse(localStorage.getItem('toDoItems'))).toHaveLength(3);
     localStorage.clear();
 });
+
+test('resetting the list clears the selected character type', async () => {
+    localStorage.setItem('characterType', JSON.stringify({ characterType: 'Wizard' }));
+    jest.spyOn(window, 'confirm').mockReturnValue(true);
+
+    render(<App />);
+
+    expect(screen.getByRole('button', { name: 'Wizard' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset List' }));
+
+    expect(await screen.findByRole('button', { name: 'select character type' })).toBeInTheDocument();
+    expect(localStorage.getItem('characterType')).toBe(JSON.stringify({ characterType: '' }));
+    window.confirm.mockRestore();
+    localStorage.clear();
+});

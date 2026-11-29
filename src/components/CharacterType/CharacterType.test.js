@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useLocalstorage } from '../../hooks/useLocalstorage';
 import CharacterType from '.';
 
 const characterTypes = ['Rogue', 'Barbarian', 'Wizard', 'Bard', 'Paladin', 'Ranger', 'Artificer'];
@@ -16,6 +17,11 @@ const characterInfo = {
 beforeEach(() => localStorage.clear());
 afterEach(() => localStorage.clear());
 
+function CharacterTypeWithStorage() {
+    const [characterSelection, setCharacterSelection] = useLocalstorage('characterType', { characterType: '' });
+    return <CharacterType characterSelection={characterSelection} setCharacterSelection={setCharacterSelection} />;
+}
+
 function openDialog() {
     const dialog = screen.getByRole('dialog', { hidden: true });
     dialog.showModal = jest.fn(() => dialog.setAttribute('open', ''));
@@ -25,7 +31,7 @@ function openDialog() {
 }
 
 test('opens the mood check with all character choices', () => {
-    render(<CharacterType />);
+    render(<CharacterTypeWithStorage />);
     expect(screen.getByRole('button', { name: 'select character type' })).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Character Type (mood)' })).toBeInTheDocument();
 
@@ -37,7 +43,7 @@ test('opens the mood check with all character choices', () => {
 });
 
 test.each(characterTypes)('selecting %s displays the choice and closes the dialog', type => {
-    render(<CharacterType />);
+    render(<CharacterTypeWithStorage />);
     const dialog = openDialog();
 
     userEvent.click(within(dialog).getByRole('button', { name: type }));
@@ -49,7 +55,7 @@ test.each(characterTypes)('selecting %s displays the choice and closes the dialo
 });
 
 test('cancel keeps the previously selected character', () => {
-    render(<CharacterType />);
+    render(<CharacterTypeWithStorage />);
     const dialog = openDialog();
     userEvent.click(within(dialog).getByRole('button', { name: 'Wizard' }));
     userEvent.click(screen.getByRole('button', { name: 'Wizard' }));
@@ -61,7 +67,7 @@ test('cancel keeps the previously selected character', () => {
 });
 
 test('Escape closes the dialog without changing the selection', () => {
-    render(<CharacterType />);
+    render(<CharacterTypeWithStorage />);
     const dialog = openDialog();
     fireEvent.keyDown(dialog, { key: 'Escape' });
 
@@ -71,7 +77,7 @@ test('Escape closes the dialog without changing the selection', () => {
 });
 
 test('a different character can be selected after reopening the dialog', () => {
-    render(<CharacterType />);
+    render(<CharacterTypeWithStorage />);
     const dialog = openDialog();
     userEvent.click(within(dialog).getByRole('button', { name: 'Wizard' }));
     userEvent.click(screen.getByRole('button', { name: 'Wizard' }));
@@ -81,11 +87,11 @@ test('a different character can be selected after reopening the dialog', () => {
 });
 
 test('restores a selected character after remounting', () => {
-    const { unmount } = render(<CharacterType />);
+    const { unmount } = render(<CharacterTypeWithStorage />);
     const dialog = openDialog();
     userEvent.click(within(dialog).getByRole('button', { name: 'Paladin' }));
     unmount();
 
-    render(<CharacterType />);
+    render(<CharacterTypeWithStorage />);
     expect(screen.getByRole('button', { name: 'Paladin' })).toBeInTheDocument();
 });

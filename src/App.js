@@ -14,10 +14,12 @@ const initialToDoItemsList = getInitialToDoItemsList();
 function App() {
   const [toDoItems, setToDoItems] = useLocalstorage('toDoItems', [...initialToDoItemsList]);
   const [formDirtyState, setFormDirtyState] = useLocalstorage('formDirtyState', { isDirty: false });
+  const [characterSelection, setCharacterSelection] = useLocalstorage('characterType', { characterType: '' });
 
   function resetToDoItems() {
     setToDoItems([...initialToDoItemsList]);
     setFormDirtyState({ isDirty: false });
+    setCharacterSelection({ characterType: '' });
   }
 
   function updateToDoItems(newToDoItems) {
@@ -48,7 +50,7 @@ function App() {
         </div>
         <About />
       </header>
-      <CharacterType />
+      <CharacterType characterSelection={characterSelection} setCharacterSelection={setCharacterSelection} />
       <ToDoForm toDoItems={toDoItems} setToDoItems={updateToDoItems} formDirtyState={formDirtyState} />
       <ResetButton resetToDoItems={resetToDoItems} />
       <ProgressBar toDoItems={toDoItems} />
