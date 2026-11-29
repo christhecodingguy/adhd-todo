@@ -1,8 +1,10 @@
 input[type="text"] {
+    padding: 3px;
     font-size: 1em;
     font-weight: bold;
     border: none;
-    border-bottom: 1px solid #000;
+    border-bottom: 1px solid #102a43;
+    border-radius: 4px;
     outline: none;
     min-width: 0;
     flex: 1 1 0;
@@ -66,7 +68,7 @@ label {
     }
 
     .boss input[type="text"] {
-        border-bottom: 3px double #000;
+        border-bottom: 3px double #102a43;
     }
 }
 
