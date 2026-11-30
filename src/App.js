@@ -7,6 +7,7 @@ import ProgressBar from './components/ProgressBar';
 import CharacterType from './components/CharacterType';
 import About from './components/About';
 import OneAtATime from './components/OneAtATime';
+import TaskBreakdown from './components/TaskBreakdown';
 import { ResetButton } from './components/ResetButton';
 import { isToDoItemsList, getInitialToDoItemsList } from './shared/toDoItemsList';
 
@@ -59,6 +60,7 @@ function App() {
         </div>
         <div className="app-header-actions">
           <About />
+          <TaskBreakdown />
           <OneAtATime toDoItems={toDoItems} onCompleteTask={completeOneAtATimeTask} />
         </div>
       </header>
