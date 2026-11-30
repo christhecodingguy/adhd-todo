@@ -22,7 +22,7 @@
 ### Scenario: Exiting focus mode
 * Given a user is in focus mode
 * When the user clicks the button labeled "Exit"
-* Then the app should exit one at a time mode
+* Then the app should exit focus mode
 * And all completed items should display as complete in the list
 
 ### Scenario: No more tasks to complete
