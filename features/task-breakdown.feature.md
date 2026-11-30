@@ -4,11 +4,11 @@
 * The modal must contain a close button
 * The modal must contain a text entry field
 * The modal must contain a go button
-* The screen must contain a Task Breakdown button
+* The screen must contain a full-width Help Break Down a Task button immediately above the Reset List button
 
 ### Scenario: Open Task Breakdown
 * Given the task breakdown modal is not open
-* When the user clicks the task breakdown button
+* When the user clicks the Help Break Down a Task button
 * Then the task breakdown modal opens
 
 ### Scenario: Close Task Breakdown

@@ -60,12 +60,12 @@ function App() {
         </div>
         <div className="app-header-actions">
           <About />
-          <TaskBreakdown />
           <OneAtATime toDoItems={toDoItems} onCompleteTask={completeOneAtATimeTask} />
         </div>
       </header>
       <CharacterType characterSelection={characterSelection} setCharacterSelection={setCharacterSelection} />
       <ToDoForm toDoItems={toDoItems} setToDoItems={updateToDoItems} formDirtyState={formDirtyState} />
+      <TaskBreakdown />
       <ResetButton resetToDoItems={resetToDoItems} />
       <ProgressBar toDoItems={toDoItems} />
     </div>

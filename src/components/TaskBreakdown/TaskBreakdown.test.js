@@ -8,7 +8,7 @@ function openTaskBreakdown() {
         dialog.removeAttribute('open');
         fireEvent(dialog, new Event('close'));
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Task Breakdown' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Help Break Down a Task' }));
     return dialog;
 }
 
@@ -31,7 +31,7 @@ test('close button dismisses the dialog and restores focus', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
 
     expect(dialog).not.toHaveAttribute('open');
-    expect(screen.getByRole('button', { name: 'Task Breakdown' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Help Break Down a Task' })).toHaveFocus();
 });
 
 test('clicking outside the dialog closes it', () => {

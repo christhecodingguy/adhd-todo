@@ -23,6 +23,15 @@ function openFocusMode() {
     return dialog;
 }
 
+test('places the task breakdown button immediately before Reset List', () => {
+    render(<App />);
+
+    const resetButton = screen.getByRole('button', { name: 'Reset List' });
+    const breakdownButton = screen.getByRole('button', { name: 'Help Break Down a Task' });
+    const buttons = screen.getAllByRole('button');
+    expect(buttons.indexOf(breakdownButton) + 1).toBe(buttons.indexOf(resetButton));
+});
+
 test('updating the form changes progress and preserves the starter unit', () => {
     render(<App />);
 

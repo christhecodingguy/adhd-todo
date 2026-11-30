@@ -1,3 +1,12 @@
+.task-breakdown {
+    margin-bottom: 20px;
+}
+
+.task-breakdown > button {
+    box-sizing: border-box;
+    width: 100%;
+}
+
 .task-breakdown button {
     padding: 10px 14px;
     border: 1px solid #eee;

@@ -33,7 +33,7 @@ export default function TaskBreakdown() {
                 aria-haspopup="dialog"
                 onClick={() => dialogRef.current.showModal()}
             >
-                Task Breakdown
+                Help Break Down a Task
             </button>
             <dialog
                 ref={dialogRef}
