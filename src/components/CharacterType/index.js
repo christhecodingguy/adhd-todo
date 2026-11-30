@@ -3,13 +3,10 @@ import PropTypes from 'prop-types';
 import './CharacterType.css';
 
 const characterInfo = {
-    Rogue: 'Low energy, easily distracted, just need a quick win.',
-    Barbarian: 'High energy, ready to hyperfocus and smash through things.',
-    Wizard: 'Overwhelmed by a huge task and don\'t know where to start.',
-    Bard: 'Brain is buzzing with random ideas and shiny distractions.',
-    Paladin: 'Feeling grounded and ready to honor my top priorities.',
-    Ranger: 'Out and about, or shifting between spaces and energy levels.',
-    Artificer: 'Tempted to organize my list instead of actually doing it.',
+    Rogue: 'Low energy, easily distracted, just need a quick win. Getting even one task done can help build momentum.',
+    Barbarian: 'High energy, ready to hyperfocus and smash through things. Use focus mode to make the best use of your energy.',
+    Wizard: 'Overwhelmed by a huge task and don\'t know where to start. Use "help break down a task" to get started.',
+    Bard: 'Brain is buzzing with random ideas and shiny distractions. Write them down so you can get started!'
 };
 
 const characterTypes = Object.keys(characterInfo);
