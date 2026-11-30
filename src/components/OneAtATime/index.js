@@ -45,7 +45,7 @@ export default function OneAtATime({ toDoItems, onCompleteTask }) {
                 disabled={incompleteTasks.length === 0}
                 onClick={() => setIsOpen(true)}
             >
-                One at a Time
+                Focus
             </button>
             <dialog
                 ref={dialogRef}
@@ -54,7 +54,7 @@ export default function OneAtATime({ toDoItems, onCompleteTask }) {
                 aria-labelledby="one-at-a-time-heading"
                 onClose={() => setIsOpen(false)}
             >
-                <h2 id="one-at-a-time-heading">One at a Time</h2>
+                <h2 id="one-at-a-time-heading">Focus</h2>
                 {currentTask && (
                     <label className="one-at-a-time-task">
                         <input

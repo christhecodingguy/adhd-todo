@@ -12,14 +12,14 @@ function saveTasks(tasks) {
     localStorage.setItem('toDoItems', JSON.stringify(tasks));
 }
 
-function openOneAtATimeMode() {
+function openFocusMode() {
     const dialog = screen.getByTestId('one-at-a-time-dialog');
     dialog.showModal = jest.fn(() => dialog.setAttribute('open', ''));
     dialog.close = jest.fn(() => {
         dialog.removeAttribute('open');
         fireEvent(dialog, new Event('close'));
     });
-    fireEvent.click(screen.getByRole('button', { name: 'One at a Time' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Focus' }));
     return dialog;
 }
 
@@ -70,14 +70,14 @@ test('resetting the list clears the selected character type', async () => {
     expect(localStorage.getItem('characterType')).toBe(JSON.stringify({ characterType: '' }));
 });
 
-test('one at a time mode opens with the first incomplete task and advances on completion', () => {
+test('focus mode opens with the first incomplete task and advances on completion', () => {
     const tasks = getInitialToDoItemsList();
     tasks[0].item1.itemName = 'First task';
     tasks[0].item2.itemName = 'Second task';
     saveTasks(tasks);
 
     render(<App />);
-    const dialog = openOneAtATimeMode();
+    const dialog = openFocusMode();
 
     expect(dialog.showModal).toHaveBeenCalledTimes(1);
     expect(screen.getByText('First task')).toBeInTheDocument();
@@ -87,14 +87,14 @@ test('one at a time mode opens with the first incomplete task and advances on co
     expect(JSON.parse(localStorage.getItem('toDoItems'))[0].item1.completed).toBe(true);
 });
 
-test('exiting one at a time mode preserves completed tasks in the list', () => {
+test('exiting focus mode preserves completed tasks in the list', () => {
     const tasks = getInitialToDoItemsList();
     tasks[0].item1.itemName = 'First task';
     tasks[0].item2.itemName = 'Second task';
     saveTasks(tasks);
 
     render(<App />);
-    const dialog = openOneAtATimeMode();
+    const dialog = openFocusMode();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Complete task: First task' }));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Exit' }));
 
@@ -103,21 +103,21 @@ test('exiting one at a time mode preserves completed tasks in the list', () => {
     expect(screen.getByTestId('level1item2-checkbox')).not.toBeChecked();
 });
 
-test('completing the final task exits one at a time mode', async () => {
+test('completing the final task exits focus mode', async () => {
     const tasks = getInitialToDoItemsList();
     tasks[0].item1.itemName = 'Only task';
     saveTasks(tasks);
 
     render(<App />);
-    const dialog = openOneAtATimeMode();
+    const dialog = openFocusMode();
     fireEvent.click(screen.getByRole('checkbox', { name: 'Complete task: Only task' }));
 
-    expect(await screen.findByRole('button', { name: 'One at a Time' })).toBeDisabled();
+    expect(await screen.findByRole('button', { name: 'Focus' })).toBeDisabled();
     expect(dialog).not.toHaveAttribute('open');
     expect(screen.getByTestId('level1item1-checkbox')).toBeChecked();
 });
 
-test('one at a time mode button is disabled when all named tasks are complete', () => {
+test('focus button is disabled when all named tasks are complete', () => {
     const tasks = getInitialToDoItemsList();
     tasks[0].item1.itemName = 'Completed task';
     tasks[0].item1.completed = true;
@@ -125,5 +125,5 @@ test('one at a time mode button is disabled when all named tasks are complete', 
 
     render(<App />);
 
-    expect(screen.getByRole('button', { name: 'One at a Time' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Focus' })).toBeDisabled();
 });
