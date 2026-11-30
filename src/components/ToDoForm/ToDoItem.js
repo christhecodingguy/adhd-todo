@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 import './ToDoItem.css';
 
-export default function ToDoItem({ itemName, completed, setCompleted, setItemName, enabled = true, testId, label = null, boss }) {
+export default function ToDoItem({ itemName, completed, setCompleted, setItemName, onPaste, enabled = true, testId, label = null, boss }) {
     return (
         <div className={`to-do-item${boss ? ' boss' : ''}`}>
             {label ? <label htmlFor={`${testId}-checkbox`}>{label}</label> : null}
@@ -16,6 +16,7 @@ export default function ToDoItem({ itemName, completed, setCompleted, setItemNam
             <input type="text"
                 value={itemName}
                 onChange={(e) => setItemName(e.target.value)}
+                onPaste={onPaste}
                 data-testid={`${testId}-input`}
                 id={`${testId}-input`} />
         </div>
@@ -27,6 +28,7 @@ ToDoItem.propTypes = {
     completed: PropTypes.bool.isRequired,
     setCompleted: PropTypes.func.isRequired,
     setItemName: PropTypes.func.isRequired,
+    onPaste: PropTypes.func,
     enabled: PropTypes.bool,
     testId: PropTypes.string.isRequired,
     label: PropTypes.string,

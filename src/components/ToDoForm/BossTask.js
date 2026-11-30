@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 
 import ToDoItem from './ToDoItem';
 
-export default function BossTask({ toDoItems, setItemNameForItem, setCompletedForItem }) {
+export default function BossTask({ toDoItems, setItemNameForItem, setCompletedForItem, pasteTasksForItem }) {
     return (
         <fieldset>
             <legend>Boss Task</legend>
@@ -14,6 +14,7 @@ export default function BossTask({ toDoItems, setItemNameForItem, setCompletedFo
                 }
                 completed={toDoItems[2].boss.completed}
                 setItemName={setItemNameForItem(2, 'boss')}
+                onPaste={pasteTasksForItem(2, 'boss')}
                 setCompleted={setCompletedForItem(2, 'boss')}
                 testId="toDoBoss"
                 label="Main Boss"
@@ -34,5 +35,6 @@ BossTask.propTypes = {
         }).isRequired,
     })).isRequired,
     setItemNameForItem: PropTypes.func.isRequired,
+    pasteTasksForItem: PropTypes.func.isRequired,
     setCompletedForItem: PropTypes.func.isRequired,
 };
